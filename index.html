@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Nuestro Amor ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background: linear-gradient(135deg,#ff4b6e,#ff7eb3,#ffb6c1);
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+/* SECCIONES */
+
+.seccion{
+padding:100px 20px;
+}
+
+/* TITULO */
+
+h1{
+font-size:50px;
+margin-bottom:20px;
+}
+
+/* CONTADOR */
+
+.tiempo{
+display:flex;
+justify-content:center;
+gap:40px;
+margin-top:40px;
+flex-wrap:wrap;
+}
+
+.caja{
+background:rgba(255,255,255,0.2);
+padding:30px;
+border-radius:15px;
+min-width:130px;
+backdrop-filter: blur(5px);
+}
+
+.numero{
+font-size:75px;
+font-weight:bold;
+}
+
+.texto{
+font-size:22px;
+}
+
+/* BOTON */
+
+.boton{
+margin-top:40px;
+padding:20px 45px;
+font-size:24px;
+border:none;
+border-radius:40px;
+background:white;
+color:#ff4b6e;
+cursor:pointer;
+font-weight:bold;
+box-shadow:0 8px 20px rgba(0,0,0,0.3);
+transition:0.3s;
+}
+
+.boton:hover{
+transform:scale(1.15);
+}
+
+/* MENSAJE */
+
+.mensaje{
+display:none;
+margin:50px auto;
+max-width:700px;
+background:rgba(0,0,0,0.4);
+padding:35px;
+border-radius:20px;
+font-size:24px;
+line-height:1.7;
+animation:aparecer 1s;
+}
+
+@keyframes aparecer{
+from{opacity:0; transform:scale(0.9);}
+to{opacity:1; transform:scale(1);}
+}
+
+/* CORAZONES */
+
+.corazon{
+position:fixed;
+top:-10px;
+font-size:22px;
+animation:caer linear infinite;
+}
+
+@keyframes caer{
+0%{transform:translateY(-10px);opacity:1;}
+100%{transform:translateY(100vh);opacity:0;}
+}
+
+/* ESTRELLAS */
+
+.estrella{
+position:fixed;
+color:white;
+font-size:12px;
+animation:brillar 2s infinite alternate;
+}
+
+@keyframes brillar{
+from{opacity:0.3;}
+to{opacity:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="seccion">
+
+<h1>💖 Nuestro Amor 💖</h1>
+<p>Un pequeño lugar en internet para nosotros</p>
+
+</div>
+
+<div class="seccion">
+
+<h1>⏳ Falta para nuestro aniversario</h1>
+<p>10 de mayo</p>
+
+<div class="tiempo">
+
+<div class="caja">
+<div class="numero" id="dias">0</div>
+<div class="texto">Días</div>
+</div>
+
+<div class="caja">
+<div class="numero" id="horas">0</div>
+<div class="texto">Horas</div>
+</div>
+
+<div class="caja">
+<div class="numero" id="minutos">0</div>
+<div class="texto">Min</div>
+</div>
+
+<div class="caja">
+<div class="numero" id="segundos">0</div>
+<div class="texto">Seg</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="seccion">
+
+<button class="boton" onclick="mostrarMensaje()">❤️ Te amo ❤️</button>
+
+<div class="mensaje" id="mensaje">
+
+Jessica ❤️  
+
+Desde que llegaste a mi vida todo cambió para mejor.  
+Tu sonrisa ilumina mis días y tu cariño hace que cada momento sea especial.  
+
+Gracias por compartir tu tiempo conmigo, por tus palabras, por tu apoyo  
+y por todos los recuerdos hermosos que hemos creado.  
+
+Quiero seguir caminando contigo, riendo contigo  
+y celebrando muchos aniversarios más juntos.  
+
+Te amo muchísimo. 💖
+
+</div>
+
+</div>
+
+<script>
+
+/* CONTADOR */
+
+function obtenerProximoAniversario(){
+
+const ahora = new Date();
+let anio = ahora.getFullYear();
+
+let aniversario = new Date(anio,4,10);
+
+if(ahora > aniversario){
+aniversario = new Date(anio+1,4,10);
+}
+
+return aniversario;
+
+}
+
+function actualizarContador(){
+
+const ahora = new Date();
+const aniversario = obtenerProximoAniversario();
+
+const diferencia = aniversario - ahora;
+
+const dias = Math.floor(diferencia/(1000*60*60*24));
+const horas = Math.floor((diferencia%(1000*60*60*24))/(1000*60*60));
+const minutos = Math.floor((diferencia%(1000*60*60))/(1000*60));
+const segundos = Math.floor((diferencia%(1000*60))/1000);
+
+document.getElementById("dias").textContent=dias;
+document.getElementById("horas").textContent=horas;
+document.getElementById("minutos").textContent=minutos;
+document.getElementById("segundos").textContent=segundos;
+
+}
+
+setInterval(actualizarContador,1000);
+
+/* MENSAJE */
+
+function mostrarMensaje(){
+
+const mensaje=document.getElementById("mensaje");
+
+if(mensaje.style.display==="block"){
+mensaje.style.display="none";
+}else{
+mensaje.style.display="block";
+}
+
+}
+
+/* CORAZONES */
+
+function crearCorazon(){
+
+const corazon=document.createElement("div");
+
+corazon.classList.add("corazon");
+corazon.innerHTML="❤️";
+
+corazon.style.left=Math.random()*100+"vw";
+corazon.style.animationDuration=(Math.random()*3+2)+"s";
+corazon.style.fontSize=(Math.random()*20+15)+"px";
+
+document.body.appendChild(corazon);
+
+setTimeout(()=>{
+corazon.remove();
+},5000);
+
+}
+
+setInterval(crearCorazon,300);
+
+/* ESTRELLAS */
+
+function crearEstrella(){
+
+const estrella=document.createElement("div");
+
+estrella.classList.add("estrella");
+estrella.innerHTML="✦";
+
+estrella.style.left=Math.random()*100+"vw";
+estrella.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(estrella);
+
+}
+
+for(let i=0;i<60;i++){
+crearEstrella();
+}
+
+</script>
+
+</body>
+</html>
